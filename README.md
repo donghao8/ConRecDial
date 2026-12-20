@@ -2,7 +2,11 @@
 
 **A context-aware user simulation framework and dataset for conversational movie recommendation**
 
-[Download the public release (ZIP)](https://github.com/donghao8/ConRecDial/archive/refs/heads/main.zip) · [Dataset](dataset/README.md) · [Dialogue Explorer](Visualization/README.md) · [Empirical study](Empirical%20Datasets/README.md) · [Framework](#how-conrecdial-works)
+### [▶ Open Dialogue Explorer online](https://donghao8.github.io/ConRecDial/)
+
+Replay a conversation in your browser, step through changing requirements and compare the recommended films. No download, installation or sign-in required. The interface opens in English and also supports Chinese.
+
+[Dataset](dataset/README.md) · [Viewer guide](Visualization/README.md) · [Empirical study](Empirical%20Datasets/README.md) · [Framework](#how-conrecdial-works) · [Download ZIP](https://github.com/donghao8/ConRecDial/archive/refs/heads/main.zip)
 
 **15,230 complete simulated dialogues** · **125,734 messages** · **8 viewing scenarios** · **6 types of requirements**
 
@@ -12,9 +16,9 @@ This release includes the **de-identified dataset, bilingual visualization code,
 
 A couple has plans at 18:30. It is now 16:30. Does that rule out a 143-minute film? The recommender asks whether they need to finish before leaving. They say yes, so it suggests *The International* (118 minutes). Then the viewer says they can pause the film. *Man of Steel* (143 minutes) becomes the first choice again.
 
-![Dialogue Explorer showing the viewer withdrawing the time limit at turn 5 and the recommender switching from The International to Man of Steel at turn 6](images/explorer.png)
+[![Open the replay at turn 6, when the recommender switches from The International to Man of Steel](images/explorer.png)](https://donghao8.github.io/ConRecDial/?case=v26_04839&step=6)
 
-*Dialogue Explorer, development record `v26_04839`, turn 6.* The right panel keeps the original 120-minute limit as a reference. The current request has no time limit. [Replay this example](Visualization/README.md#replay-the-paper-examples) to see what changed.
+*Dialogue Explorer, development record `v26_04839`.* Compare [turn 4 with the two-hour limit](https://donghao8.github.io/ConRecDial/?case=v26_04839&step=4) and [turn 6 after the viewer withdraws it](https://donghao8.github.io/ConRecDial/?case=v26_04839&step=6). The right panel keeps the original 120-minute limit as a reference.
 
 <details>
 <summary>See the first recommendation at turn 4</summary>
@@ -25,9 +29,14 @@ Of the 100 candidates, 68 had a documented runtime within the limit, 31 ran too 
 
 </details>
 
-## Explore the release
+## Explore the collection
 
-For a quick look, [download the standalone reader](https://github.com/donghao8/ConRecDial/raw/refs/heads/main/dataset/browse.html) and open the saved HTML file in a browser. Search for a film or a phrase, filter the collection and save individual records. Both viewers open in English and offer a Chinese interface.
+In the [online viewer](https://donghao8.github.io/ConRecDial/), open **Library** to search 15,300 records or choose a featured example. The [film club](https://donghao8.github.io/ConRecDial/?case=v26_13536&step=4) shows how a genre preference changes the order of candidates. In the [corrected runtime example](https://donghao8.github.io/ConRecDial/?case=v26_00058&step=6), the viewer shortens the time limit from 120 to 90 minutes. Select **JSON** to save the conversation through the current turn.
+
+<details>
+<summary>Use the viewer offline</summary>
+
+For full-text search, [download the standalone reader](https://github.com/donghao8/ConRecDial/raw/refs/heads/main/dataset/browse.html) and open the saved HTML file in a browser. Search for a film or a phrase, filter the collection and save individual records.
 
 For the turn-by-turn view above, extract the ZIP and run the following command from the repository root with Python 3.11 or later. Replay works offline with the standard library.
 
@@ -36,6 +45,8 @@ python -B -X utf8 Visualization/server.py --open
 ```
 
 The [viewer guide](Visualization/README.md) explains the candidate grid, timeline and JSON export. On Windows, you can also double-click [launch.cmd](Visualization/launch.cmd).
+
+</details>
 
 ## How ConRecDial works
 

@@ -1,6 +1,6 @@
 # ConRecDial dataset
 
-[Project overview](../README.md) · [Download all files (ZIP)](https://github.com/donghao8/ConRecDial/archive/refs/heads/main.zip)
+**[Explore the dataset online](https://donghao8.github.io/ConRecDial/)** · [Project overview](../README.md) · [Download all files (ZIP)](https://github.com/donghao8/ConRecDial/archive/refs/heads/main.zip)
 
 The V26 release contains simulated English conversations about movie recommendations. The complete dialogues draw on rating histories from 1,525 users in the Movies and TV category of Amazon Reviews 2023. The study assigned the viewing situations and requirements independently. The speakers are simulated, and their acceptance decisions are simulated outcomes.
 

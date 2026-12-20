@@ -1,10 +1,14 @@
 # ConRecDial Dialogue Explorer
 
-[Project overview](../README.md) · [Data guide](../dataset/README.md) · [Standalone reader](../dataset/browse.html)
+**[Open the online viewer](https://donghao8.github.io/ConRecDial/)** · [Project overview](../README.md) · [Data guide](../dataset/README.md) · [Standalone reader](../dataset/browse.html)
 
 Explore 15,230 complete simulated conversations and 70 opening exchanges. The viewer shows how a request changes, which films match it and what the recommender picked at each turn. All recommendations come from recorded sessions.
 
-## Start the viewer
+## Open the viewer online
+
+[Start with the paper example](https://donghao8.github.io/ConRecDial/) in a current browser. Use **Library** to choose another recording and select **EN** or **Chinese** in the header. No local service or account is needed. The hosted viewer loads the index and three examples first. It fetches additional movie cards and conversations when you open other records.
+
+## Run the viewer locally
 
 Download and extract the [public release](https://github.com/donghao8/ConRecDial/archive/refs/heads/main.zip). Keep `Visualization/` and `dataset/` beside each other. Run the following from the extracted repository root with Python 3.11 or later.
 
@@ -22,11 +26,11 @@ The viewer opens at turn 6 of the date-night example in [Figure 2](../images/fra
 
 | Record | What to look for |
 |---|---|
-| [Date night, turn 4](http://127.0.0.1:18226/?case=v26_04839&step=4&panel=decision) | The viewer confirms a two-hour limit. Of 100 candidates, 68 have a documented runtime within that limit. |
-| [Date night, turn 6](http://127.0.0.1:18226/?case=v26_04839&step=6&panel=decision) | The viewer withdraws the limit. Compare the current requirement with the original reference. |
-| [Film club, turn 4](http://127.0.0.1:18226/?case=v26_13536&step=4&panel=decision) | The viewer asks for a thriller. All 100 candidates remain eligible and the top choice changes. |
+| [Date night, turn 4](https://donghao8.github.io/ConRecDial/?case=v26_04839&step=4) | The viewer confirms a two-hour limit. Of 100 candidates, 68 have a documented runtime within that limit. |
+| [Date night, turn 6](https://donghao8.github.io/ConRecDial/?case=v26_04839&step=6) | The viewer withdraws the limit. Compare the current requirement with the original reference. |
+| [Film club, turn 4](https://donghao8.github.io/ConRecDial/?case=v26_13536&step=4) | The viewer asks for a thriller. All 100 candidates remain eligible and the top choice changes. |
 
-These links use the default port. If you chose another port, open the address printed in the terminal and find the example in **Library**.
+These links open the hosted viewer. To replay the same cases locally, use **Library** or append the query string from a link to your local server address.
 
 - **Ranking** shows the films in their original order. The outline marks the recorded choice. When available, the comparison shows which film was selected with and without the active condition.
 - **Memory** follows the request, the current film and the responses the viewer has given so far.
@@ -45,7 +49,7 @@ The server joins [complete dialogues](../dataset/dialogues.jsonl) and [openings]
 
 Movie labels such as `M007` and `E007` are local to a single dialogue. The artwork consists of illustrations. Missing or conflicting catalogue information can leave a requirement unverified.
 
-The server reads only these files and the bundled interface assets. It listens on loopback and exposes a read-only case list and individual records. The full records include information from later turns, so they are suitable for replay and should be excluded from prediction inputs. The display does not run a user model, score new recommendations or generate conversations.
+The local server reads only these files and the bundled interface assets. It listens on loopback and exposes a read-only case list and individual records. The full records include information from later turns, so they are suitable for replay and should be excluded from prediction inputs. The display does not run a user model, score new recommendations or generate conversations.
 
 ## Run the checks
 
@@ -54,4 +58,16 @@ From the repository root, use Python for the data and server checks. The optiona
 ```bash
 python -B -X utf8 -m unittest discover -s Visualization/tests
 node --test Visualization/tests/replay.mjs
+```
+
+## Build the static website
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the viewer from public files on updates to the viewer or dataset on the main branch. It publishes only the generated site directory. The hosted page replays saved records and does not call a model or a local API.
+
+To verify a build locally, choose an empty destination and run the following from the repository root. Open [the static preview](http://127.0.0.1:8080/) while the last command is running.
+
+```bash
+python -B -X utf8 Visualization/build_pages.py _site
+node Visualization/tests/check_site.mjs _site
+python -m http.server 8080 --bind 127.0.0.1 --directory _site
 ```
