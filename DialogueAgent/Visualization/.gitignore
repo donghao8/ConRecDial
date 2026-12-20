@@ -1,0 +1,28 @@
+# Track only viewer source, documentation and tests.
+*
+!/.gitignore
+!/README.md
+!/launch.cmd
+!/server.py
+!/config/
+!/config/llm.toml
+!/scripts/
+!/scripts/*.py
+!/static/
+!/static/*.css
+!/static/*.html
+!/static/*.js
+!/static/*.svg
+!/tests/
+!/tests/__init__.py
+!/tests/test_*.py
+!/tests/test_*.mjs
+
+# Local credentials, generated preferences and session exports stay private.
+/config/llm.local.toml
+/config/.llm-*.tmp
+/cache/
+__pycache__/
+*.pyc
+.env
+*.log

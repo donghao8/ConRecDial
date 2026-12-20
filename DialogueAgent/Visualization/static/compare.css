@@ -1,0 +1,93 @@
+/* Paired preference columns share a signed scale. The labels and numbers
+   remain visible without relying on bar length or colour. */
+#inspector:has(.sessionMemory){overflow-anchor:none}
+.signalControls{margin-bottom:13px}
+.signalControls .text,.askOrder .text{flex-shrink:0}
+.signalControls .windowSwitch button{padding:4px 10px}
+.longTerm{--bar:#476be8;--wash:#f2f5ff;color:#2c50c9}
+.recentTerm{--bar:#129e89;--wash:#effaf7;color:#087966}
+.signals{table-layout:fixed;border-collapse:separate;border-spacing:4px 0;width:100%}
+.signals :is(th,td){position:static;text-align:center;vertical-align:middle;border:0;background:var(--wash,transparent);padding:0}
+.signals thead th{padding:8px 0;font-size:13.5px;font-weight:650;line-height:1.4;border-radius:9px 9px 0 0}
+.signals thead th:first-child,.signals thead th:last-child{color:#536582;font-size:12px;font-weight:550}
+.signals thead th:first-child{width:20%;text-align:left}
+.signals thead th:first-child small{font-family:var(--mono)}
+.signals thead th:last-child{width:21%}
+.signals small{display:block;font-size:11px;font-weight:400;margin-top:2px;color:#61728b}
+.signals tbody th{font-size:12.5px;font-weight:550;color:#344968;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.signals tbody td{font:600 13px/1.2 var(--mono);height:41px;font-variant-numeric:tabular-nums}
+.signals tbody tr:last-child td{border-radius:0 0 9px 9px}
+.signals .gapValue{font-size:12.5px;font-weight:500;color:#344968}
+.signals .axis{display:block;position:relative;margin:5px 9% 0;height:5px;background:#dae3fb;border-radius:4px}
+.signals .recentTerm .axis{background:#cfece6}
+.axis:before{content:"";position:absolute;left:calc(50% - .5px);top:-2px;bottom:-2px;width:1px;background:#8290a8}
+.axis i{position:absolute;bottom:0;top:0;background:var(--bar);border-radius:3px}
+.axis .negative{right:50%;border-end-end-radius:0;border-start-end-radius:0}
+.axis .positive{left:50%;border-start-start-radius:0;border-end-start-radius:0}
+.signals tbody .noMatch,.signalValues .noMatch{font:12px/1.6 var(--font);text-align:center;color:#6a7b95}
+.signals .noMatch:before,.signals .noMatch:after{display:inline-block;content:"";width:18%;border-top:1px solid var(--line);vertical-align:middle;margin:0 9px}
+.signalNote,.signalPanel .hint{font-size:12px;line-height:1.5;margin-top:10px;color:var(--dim)}
+.signalNote strong{font-weight:600;color:#314769}
+.askOrder{flex-wrap:wrap;gap:6px 8px;color:var(--dim);font-size:12.5px;margin-top:14px}
+.askOrder b{color:#344968;font-weight:600}
+#historyStats{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+dialog.signalModal{width:min(630px,95vw)}
+.signalGuide h3{overflow-wrap:anywhere}
+.signalValues{margin:14px 0 11px;overflow:auto;max-height:39vh}
+.signalValues :is(td,th){padding:9px 7px}
+.signalValues thead th:not(:first-child),.signalValues td{text-align:right}
+.signalValues tbody th{background:transparent;position:static;color:#394d6d;font-weight:500}
+.signalValues tbody td:not(.noMatch){font:13px var(--mono);color:#3d506c}
+.signalValues tr:not(:has(.noMatch)) td:nth-child(2),.signalValues thead th:nth-child(2){color:#2c50c9;background:#f4f7ff}
+.signalValues tr:not(:has(.noMatch)) td:nth-child(3),.signalValues thead th:nth-child(3){color:#087966;background:#f0faf7}
+.signalFormula{margin:10px 0;padding:10px 12px;color:#324e83;background:#f2f6fc;font-size:13px;line-height:1.7;border-radius:7px}
+@media(max-height:850px){
+  .signalControls{margin-bottom:9px}
+  .signals thead th{padding:6px 0}
+  .signals tbody td{height:36px}
+  .signalNote{margin-top:8px}
+  .askOrder{margin-top:10px}
+  #inspector:has(.sessionMemory) .section+.section{padding-top:12px;margin-top:12px}
+}
+@media(max-height:750px),(max-width:999px) and (max-height:805px){
+  #inspector:has(.sessionMemory){padding-block:10px}
+  #inspector:has(.sessionMemory) .section+.section{padding-top:9px;margin-top:9px}
+  .signalControls{margin-bottom:7px}
+  .signalControls .windowSwitch button{padding-block:3px}
+  .signals thead th{padding:5px 0 3px}
+  .signals tbody td{height:33px}
+  .signals .axis{height:4px;margin-top:4px}
+  .signalNote,.askOrder{margin-top:6px}
+}
+@media(min-width:1550px) and (min-height:880px){
+  .signals thead th{font-size:15px}
+  .signals tbody th,.signals .gapValue,.askOrder{font-size:14px}
+  .signals tbody td{font-size:15px;height:46px}
+  .signals small,.signalNote{font-size:13px}
+}
+@media(min-width:550px) and (max-width:699px){
+  .signals .axis{margin-inline:13%}
+  .signals tbody td{height:36px}
+  .sessionFacts{gap:6px}
+}
+@media(max-width:1199px){
+  .signals{border-spacing:3px 0}
+  .signals thead th{font-size:12.5px}
+  .signals thead th:first-child{width:21%}
+  .signals thead th:last-child{width:23%}
+  .signals small{font-size:10.5px}
+  .signals tbody th,.signals .gapValue{font-size:12px}
+  .askOrder{gap:6px;font-size:12px}
+  .signalControls .windowSwitch button{padding-inline:8px}
+}
+@media(max-width:540px){
+  .signalValues :is(table,thead,tbody){display:block}
+  .signalValues thead{position:sticky;top:0;z-index:1}
+  .signalValues tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .signalValues thead th:first-child{position:absolute;clip-path:inset(50%)}
+  .signalValues :is(td,th){padding:8px 1px}
+  .signalValues thead th:not(:first-child),.signalValues td{text-align:center}
+  .signalValues tbody th{grid-column:1/-1;border:none;font-size:12.5px;padding:9px 1px 5px}
+  .signalValues tbody td:not(.noMatch){font-size:clamp(10px,3.15vw,13px)}
+  .signalValues .noMatch{grid-column:span 3}
+}

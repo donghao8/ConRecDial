@@ -1,0 +1,14 @@
+# Viewer defaults. Local settings saved in llm.local.toml take precedence.
+# Restart the server after manual edits. Replay never requests a model.
+enabled = false
+protocol = "chat"  # chat, responses or anthropic
+# A local OpenAI-compatible service can use http://127.0.0.1:11434/v1.
+base_url = "https://api.openai.com/v1"
+model = ""
+# Leave temperature unset to use the provider default.
+# temperature = 0.3
+max_tokens = 2048
+timeout = 60
+# To use DIALOGUEAGENT_LLM_API_KEY, set key_mode to "environment" before launch.
+# Keep plaintext credentials out of this file.
+key_mode = "none"
