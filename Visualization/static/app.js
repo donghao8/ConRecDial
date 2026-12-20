@@ -1,4 +1,5 @@
 import {icon} from './icons.js'
+import {listCases,readCase} from './data.js'
 import {RELEASE, DEFAULT_CASE, frame, publicDoc, outcomes} from './flow.js'
 import * as V from './views.js'
 import * as M from './memory.js'
@@ -173,16 +174,11 @@ function loading(on) {
   $('#status').className=on?'pending':'connected'
   $('#status').textContent=on?'Loading…':'Connected'
 }
-async function request(path) {
-  const res=await fetch(path)
-  if(!res.ok) throw Error('Cannot load the dialogue. Check the data files.')
-  return res.json()
-}
 async function loadCase(id,initial=null) {
   pause()
   loading(true)
   try {
-    const d=await request('/api/cases/'+encodeURIComponent(id))
+    const d=await readCase(id)
     if(d.id!==id||d.release_name!==RELEASE) throw Error('Unexpected dialogue release.')
     data=d
     if(initial?.tab) inspectorTab=initial.tab
@@ -191,13 +187,13 @@ async function loadCase(id,initial=null) {
     if(!initial) schedule()
   } catch(err) {
     if(initial) throw err
-    notify('Could not load a new dialogue. Check the local server.')
+    notify('Could not load this dialogue. Please try again.')
   } finally { loading(false) }
 }
 async function init() {
   loading(true)
   try {
-    const rows=await request('/api/cases')
+    const rows=await listCases()
     if(!rows.length||!rows.every(c=>c.release_name===RELEASE&&c.version==='26'&&/^v26_[0-9]{5}$/.test(c.id)))throw Error('Unexpected dialogue release.')
     cases=rows
     counts=V.corpusCounts(rows)
@@ -213,7 +209,7 @@ async function init() {
     loading(false)
     $('#status').textContent='Unavailable'
     $('#status').className='error'
-    chat.innerHTML='<div class="empty">Cannot load dialogues. Check the local server and dataset.<button class="outline" data-act="retry">Retry</button></div>'
+    chat.innerHTML='<div class="empty">Could not load the dialogue library. Please try again.<button class="outline" data-act="retry">Retry</button></div>'
     console.error(err)
   }
 }

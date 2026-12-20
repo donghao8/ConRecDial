@@ -69,13 +69,17 @@ class Explorer:
     def list_cases(self):
         return [row.copy() for row in self._rows]
 
-    def detail(self, key):
+    def movie_cards(self):
+        """Movie metadata shared by the static replay records."""
+        return self._movies
+
+    def detail(self, key, *, compact=False):
         doc = json.loads(self._transcripts[key])
         event = json.loads(self._events[key])
         doc.update(self._index[key])
         doc["questions"] = event["questions"]
         doc["decisions"] = event["decisions"]
-        doc["candidates"] = [
+        doc["candidates"] = event["cards"] if compact else [
             dict(self._movies[n], position=i, id=f"M{i:03d}", work=f"M{i:03d}", edition=f"E{i:03d}")
             for i, n in enumerate(event["cards"], 1)
         ]

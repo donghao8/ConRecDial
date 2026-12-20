@@ -9,6 +9,7 @@ import threading
 import unittest
 from http.client import HTTPConnection
 from pathlib import Path
+from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import server
@@ -83,8 +84,11 @@ class ViewerTests(unittest.TestCase):
         status, headers, page = self.request("/?case=v26_04839&step=4")
         self.assertEqual(status, 200)
         self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
-        for path in re.findall(r'(?:href|src)="(/[^"]+)"', page.decode()):
-            self.assertEqual(self.request(path)[0], 200, path)
+        assets = re.findall(r'(?:href|src)="([^"]+)"', page.decode())
+        self.assertIn("./app.js", assets)
+        for path in assets:
+            self.assertTrue(path.startswith("./"), path)
+            self.assertEqual(self.request(urljoin("/", path))[0], 200, path)
 
     def test_offline_reader(self):
         page = (server.DATA / "browse.html").read_bytes()

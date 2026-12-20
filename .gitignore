@@ -1,6 +1,11 @@
 # Only the public release belongs in this checkout.
 /*
 !/.gitignore
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
 !/.gitattributes
 !/README.md
 !/Empirical Datasets/
@@ -20,6 +25,7 @@
 /Visualization/*
 !/Visualization/README.md
 !/Visualization/server.py
+!/Visualization/build_pages.py
 !/Visualization/launch.cmd
 !/Visualization/static/
 !/Visualization/records/

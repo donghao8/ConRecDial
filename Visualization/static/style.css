@@ -66,7 +66,7 @@ main{height:calc(100dvh - var(--top));min-height:530px;display:flex;flex-directi
 
 
 
-.scene{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;aspect-ratio:304/116;min-height:77px;max-height:142px;padding-left:7%;background:#e5edff url(/cinema.svg) center / cover;border-radius:10px;margin:var(--unit) 0 calc(var(--unit)*.6)}
+.scene{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;aspect-ratio:304/116;min-height:77px;max-height:142px;padding-left:7%;background:#e5edff url(./cinema.svg) center / cover;border-radius:10px;margin:var(--unit) 0 calc(var(--unit)*.6)}
 .scene span{color:#586fa4;font-size:12px}
 .scene strong{max-width:57%;line-height:1.15;text-wrap:balance;font-size:clamp(16px,1.36vw,23px);color:#203f86}
 .facts{padding-bottom:calc(var(--unit)*.6);border-bottom:1px solid var(--line)}
