@@ -6,6 +6,8 @@ The V26 release contains simulated English conversations about movie recommendat
 
 ## Files and splits
 
+Open the downloaded [standalone reader](browse.html) in a current browser to search all 15,300 records offline. The [Dialogue Explorer](../Visualization/README.md) also shows the candidates, recommendations and changes in the request one turn at a time. Both interfaces default to English and offer Chinese.
+
 Start with [index.csv](index.csv) in a spreadsheet. Search for a record ID and read the `file` and `line` columns. Lines start at 1 in each JSON Lines file. Each line contains one UTF-8 JSON object. The CSV includes a UTF-8 byte order mark.
 
 | Split | [Complete dialogues](dialogues.jsonl) | [Opening exchanges](prefixes.jsonl) | Messages in complete dialogues |
@@ -46,9 +48,9 @@ Four hard constraints concern runtime in minutes (`duration`), English subtitles
 ## Research use and privacy
 
 - Keep the supplied splits. For a prediction at a given turn, use only information already available at that turn. Later messages, responses and terminal outcomes can reveal the answer.
-- The transcripts support analysis of clarification, changes in requirements and responses to recommendations. The paper's controlled comparisons and ranking experiments also require separate candidate pools, reference choices and model outputs. The screenshots illustrate those decisions.
+- The transcripts support analysis of clarification, changes in requirements and responses to recommendations. The [replay annotations](../Visualization/README.md#what-the-viewer-reads) include saved candidate lists and decision outcomes for display. Keep these annotations separate from prediction inputs. The paper's controlled comparisons and ranking experiments require additional reference choices and model outputs.
 - The release omits account identifiers, original rating histories, review text, private model inputs and internal catalogue keys. Movie titles, public film credits and some plot details remain in the dialogue. Some strings appear as `[redacted]`.
-- The simulation, evaluation and visualization code will be released after the paper is accepted.
+- The [visualization code](../Visualization/) and [empirical study](../Empirical%20Datasets/README.md) are public. The user simulator, recommender and simulation harness will be released after the paper is accepted.
 
 ## File integrity
 

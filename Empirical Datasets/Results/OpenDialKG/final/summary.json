@@ -1,0 +1,85 @@
+{
+  "dataset": "OpenDialKG",
+  "judges": [
+    "Qwen3.5-9B",
+    "Gemma-4-12B"
+  ],
+  "adjudicator": "DeepSeek-V4.1-Flash",
+  "adjudicator_api_model": "DeepSeek-V4.1-Flash-1017",
+  "sample_file": "OpenDialKG_dialogues.jsonl",
+  "n_total": 13786,
+  "n_valid": 13786,
+  "n_unresolved": 0,
+  "n_agreed": 13614,
+  "n_disputed": 172,
+  "agreed_positive": 102,
+  "adjudicated_positive": 75,
+  "adjudicated_negative": 97,
+  "adjudicated_unparsed": 0,
+  "adjudicator_sided_with": {
+    "Qwen3.5-9B": 77,
+    "Gemma-4-12B": 95
+  },
+  "final_positive": 177,
+  "final_positive_rate": 0.0128,
+  "final_positive_ci95": [
+    0.0111,
+    0.0149
+  ],
+  "per_model_positive_rate": {
+    "Qwen3.5-9B": 0.0093,
+    "Gemma-4-12B": 0.0174
+  },
+  "per_model_positive_rate_on_disputed": {
+    "Qwen3.5-9B": 0.1512,
+    "Gemma-4-12B": 0.8023
+  },
+  "kappa_adjudicator_vs": {
+    "Qwen3.5-9B": -0.2129,
+    "Gemma-4-12B": 0.2049
+  },
+  "kappa_judges": 0.5489,
+  "generated_at": "2026-12-17T07:57:09+00:00",
+  "note": "The configured adjudicator labels disputed samples. The final positive rate uses all resolved samples before task filtering.",
+  "metrics": {
+    "code_counts": {
+      "N": 13507,
+      "T": 94,
+      "S": 74,
+      "F": 68,
+      "W": 43
+    },
+    "type_counts": {
+      "none": 13579,
+      "time": 128,
+      "setting": 39,
+      "other": 18,
+      "state": 10,
+      "activity": 3,
+      "event": 9
+    },
+    "task_counts": {
+      "OTHER": 9880,
+      "MOVIE": 3881,
+      "UNKNOWN": 8,
+      "MIX": 3,
+      "TV": 14
+    },
+    "origin_counts": {
+      "volunteered": 74
+    },
+    "n_task_qualified": 3898,
+    "task_qualified_positive": 177,
+    "task_qualified_rate": 0.0454,
+    "n_movie_only": 3881,
+    "movie_only_positive": 175,
+    "movie_only_rate": 0.0451,
+    "s_count": 74,
+    "s_rate": 0.0054,
+    "t_count": 94,
+    "t_rate": 0.0068,
+    "link_count": 17,
+    "link_rate": 0.0012,
+    "s_link_rate": 0.2297
+  }
+}

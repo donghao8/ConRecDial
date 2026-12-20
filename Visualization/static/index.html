@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Dialogue Explorer · V26</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/responsive.css">
+  <link rel="stylesheet" href="/lab.css">
+  <link rel="stylesheet" href="/process.css">
+  <link rel="stylesheet" href="/release.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="frame">
+    <img src="/mark.svg" alt="" width="36" height="36"><strong>DialogueAgent</strong>
+    <span class="version" title="V26">V26</span><h1>Dialogue Explorer</h1>
+    <div class="tools">
+      <span id="status" role="status">Loading…</span>
+      <div id="languageSwitch" role="group" aria-label="Interface language">
+        <button type="button" translate="no" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" translate="no" lang="zh-CN" data-language="zh" aria-pressed="false">&#x4E2D;&#x6587;</button>
+      </div>
+      <button data-act="help" title="Help" aria-label="Help"><i data-icon="book"></i><span>Help</span></button>
+      <button data-act="full" title="Fullscreen" aria-label="Fullscreen"><i data-icon="expand"></i></button>
+    </div>
+  </div></header>
+  <main class="frame">
+    <nav id="compact" aria-label="Panels">
+      <button data-panel="config"><i data-icon="sliders"></i>Setup</button>
+      <button data-panel="dialogue"><i data-icon="chat"></i>Dialogue</button>
+      <button data-panel="analysis" data-act="decision"><i data-icon="chart"></i>Ranking</button>
+      <button data-panel="analysis" data-act="memory"><i data-icon="person"></i>Memory</button>
+      <button data-panel="analysis" data-act="process"><i data-icon="target"></i>Decisions</button>
+    </nav>
+    <div class="desk" data-view="dialogue">
+      <section id="config" class="pane">
+        <div class="head"><h2><i data-icon="sliders"></i>Setup</h2><button class="text" data-act="library"><i data-icon="database"></i>Library</button></div>
+        <div class="inner">
+          <div id="publicMode"><i data-icon="rewind"></i>Public replay<button class="text" data-act="help" aria-label="About public replay"><i data-icon="info"></i></button></div>
+          <div id="params"></div>
+        </div>
+      </section>
+      <section id="dialogue" class="pane">
+        <div class="head">
+          <h2><i data-icon="chat"></i>Dialogue</h2>
+          <span id="source"></span>
+          <button class="small" data-act="json" disabled title="View dialogue JSON"><i data-icon="code"></i>JSON</button>
+        </div>
+        <div class="conversation" id="chat" tabindex="0" aria-label="Conversation"><div class="empty"><i class="spinner"></i>Loading dialogue…</div></div>
+        <button id="latest" data-act="latest" hidden><i data-icon="down"></i>Jump to current turn</button>
+      </section>
+      <section id="analysis" class="pane">
+        <div class="head inspectorHead">
+          <h2 id="compactTitle"></h2>
+          <button data-act="decision" aria-pressed="true"><i data-icon="chart"></i>Ranking</button>
+          <button data-act="memory" aria-pressed="false"><i data-icon="person"></i>Memory</button>
+          <button data-act="process" aria-pressed="false"><i data-icon="target"></i>Decisions</button>
+          <span id="moment"></span>
+        </div>
+        <div id="inspector" class="inner"></div>
+      </section>
+    </div>
+    <section class="player" aria-label="Playback">
+      <div class="controls">
+        <button data-act="restart" title="Restart" aria-label="Restart"><i data-icon="restart"></i></button>
+        <button data-act="prev" title="Previous turn (←)" aria-label="Previous turn"><i data-icon="prev"></i></button>
+        <button data-act="play" id="play" title="Play" aria-label="Play"><i data-icon="play"></i></button>
+        <button data-act="next" title="Next turn (→)" aria-label="Next turn"><i data-icon="next"></i></button>
+      </div>
+      <div class="scrub" id="scrub"></div>
+      <div id="counter" aria-live="polite"></div>
+      <label class="rate"><select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="3">3.0×</option></select><i data-icon="chevron"></i></label>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button data-act="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to explore dialogues and recommendations.</noscript>
+</body>
+</html>

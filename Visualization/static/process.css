@@ -1,0 +1,44 @@
+/* Keep the system's selection, memory inputs and the user's choice adjacent. */
+@media(min-width:1000px) {
+  .inspectorHead{gap:clamp(11px,1.05vw,18px)}
+  .inspectorHead button{gap:4px;font-size:clamp(13px,1vw,15px)}
+  .inspectorHead button svg{display:none}
+  .inspectorHead #moment{font-size:11.5px}
+}
+@media(min-width:1540px){
+  .inspectorHead button svg{display:block;width:15px}
+}
+@media(max-width:550px){
+  #compact button svg{display:none}
+  #compact button{white-space:nowrap;padding-inline:1px;font-size:clamp(11.5px,3.4vw,13px)}
+  #compact button[data-act=memory]{flex:1.16}
+}
+#inspector:has(.userProcess){padding-block:calc(var(--unit)*.86);overflow-anchor:none}
+.userProcess{--space:clamp(11px,1.7vh,18px);--size:13px;color:var(--ink);font-size:var(--size)}
+.processTitle{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.processTitle strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.35;font-size:14.5px}
+.processTitle button{flex-shrink:0}
+.decisionStage{position:relative;margin-top:var(--space);padding-left:27px}
+.decisionStage:before{content:"";position:absolute;width:1px;top:23px;bottom:calc(4px - var(--space));left:9px;background:var(--line)}
+.decisionStage:last-child:before{display:none}
+.decisionStage .stageIndex{position:absolute;left:0;display:grid;place-items:center;width:20px;height:20px;color:var(--blue);background:#eaf0ff;border-radius:50%;font:650 12px var(--mono)}
+.decisionStage .row small{font-size:11.5px;color:var(--dim)}
+.decisionStage h3{font-size:calc(var(--size) + 1px)}
+.decisionStage .row h3:last-child{margin-left:0}
+.decisionStage p{margin:7px 0 0;line-height:1.6;color:#516582;overflow-wrap:anywhere}
+.decisionStage .stageFacts{color:#344969}
+@media(max-width:1199px),(max-height:810px){
+  .userProcess{--size:12.5px;--space:12px}
+  .decisionStage{padding-left:24px}
+  .decisionStage p{margin-top:5px;line-height:1.5}
+  .decisionStage .row small{font-size:11.5px}
+}
+@media(max-height:740px){
+  .userProcess{--space:9px}
+  #inspector:has(.userProcess){padding-block:10px}
+}
+@media(min-width:1550px) and (min-height:880px){
+  .userProcess{--size:14px}
+  .processTitle strong{font-size:16px}
+  .decisionStage .row small{font-size:12px}
+}

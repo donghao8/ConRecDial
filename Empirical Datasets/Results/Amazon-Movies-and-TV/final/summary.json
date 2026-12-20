@@ -1,0 +1,82 @@
+{
+  "dataset": "Amazon-Movies-and-TV",
+  "judges": [
+    "Qwen3.5-9B",
+    "Gemma-4-12B"
+  ],
+  "adjudicator": "DeepSeek-V4.1-Flash",
+  "adjudicator_api_model": "DeepSeek-V4.1-Flash-1017",
+  "sample_file": "Amazon-Movies-and-TV__title_and_text__n100000_seed42.jsonl",
+  "n_total": 99990,
+  "n_valid": 99988,
+  "n_unresolved": 2,
+  "n_agreed": 87874,
+  "n_disputed": 12116,
+  "agreed_positive": 2503,
+  "adjudicated_positive": 8862,
+  "adjudicated_negative": 3252,
+  "adjudicated_unparsed": 2,
+  "adjudicator_sided_with": {
+    "Qwen3.5-9B": 3246,
+    "Gemma-4-12B": 8867
+  },
+  "final_positive": 11365,
+  "final_positive_rate": 0.1137,
+  "final_positive_ci95": [
+    0.1117,
+    0.1156
+  ],
+  "per_model_positive_rate": {
+    "Qwen3.5-9B": 0.0254,
+    "Gemma-4-12B": 0.1458
+  },
+  "per_model_positive_rate_on_disputed": {
+    "Qwen3.5-9B": 0.0031,
+    "Gemma-4-12B": 0.9968
+  },
+  "kappa_adjudicator_vs": {
+    "Qwen3.5-9B": -0.0023,
+    "Gemma-4-12B": 0.0071
+  },
+  "kappa_judges": 0.2604,
+  "generated_at": "2026-12-17T11:24:52+00:00",
+  "note": "The configured adjudicator labels disputed samples. The final positive rate uses all resolved samples before task filtering.",
+  "metrics": {
+    "code_counts": {
+      "N": 88623,
+      "B": 5189,
+      "E": 4580,
+      "H": 1596
+    },
+    "type_counts": {
+      "none": 88719,
+      "purpose": 4670,
+      "social": 803,
+      "state": 590,
+      "setting": 250,
+      "activity": 1686,
+      "event": 1817,
+      "access": 446,
+      "time": 838,
+      "other": 168,
+      "purchase": 1
+    },
+    "task_counts": {
+      "REVIEW": 99988
+    },
+    "origin_counts": {},
+    "n_task_qualified": 99988,
+    "task_qualified_positive": 11365,
+    "task_qualified_rate": 0.1137,
+    "n_movie_only": 0,
+    "movie_only_positive": 0,
+    "movie_only_rate": null,
+    "s_count": 0,
+    "s_rate": 0.0,
+    "t_count": 0,
+    "t_rate": 0.0,
+    "link_count": 0,
+    "link_rate": 0.0,
+    "s_link_rate": null
+  }
+}

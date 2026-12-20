@@ -1,0 +1,100 @@
+/* Recorded conversation and playback panels */
+.inspectorHead button{white-space:nowrap}
+.facts{padding:0;border:0}
+.profile{display:flex;text-align:left;justify-content:flex-start;width:100%;padding:10px 12px;gap:9px;color:#354b7b;font-size:13px;border-radius:9px;background:#f1f5ff;overflow:hidden}
+.profile{margin-top:calc(var(--unit)*.68)}
+.profile>span:nth-child(2){min-width:0}
+.profile>span>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile b{color:#203965}
+.profile small{color:#627598;margin-left:8px;font-size:11.5px}
+.profile>span>span{font-size:12px;margin-top:3px}
+.personSign{display:grid;place-items:center;color:var(--blue);flex:none}
+.profile>svg,.sampleLink svg{margin-left:auto}
+.profile:hover{color:var(--blue);background:#e5edff}
+.sample{padding-top:calc(var(--unit)*.75)}
+.sampleLink{gap:8px;margin:0 0 8px;background:white}
+.sampleLink:hover{border-color:#b6c9fc}
+.sampleLink .split{font-family:var(--font)}
+.inspectorHead{gap:clamp(12px,1.35vw,24px)}
+.inspectorHead button{align-self:stretch;position:relative;gap:6px;font-size:14px;color:var(--dim);font-weight:600}
+.inspectorHead button:hover,.inspectorHead button[aria-pressed=true]{color:var(--blue)}
+.inspectorHead button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:3px;background:var(--blue);border-radius:4px 4px 0 0}
+#moment{white-space:nowrap}
+.sessionFacts{margin:11px 0 0;display:grid;gap:7px;font-size:13px;line-height:1.45}
+.sessionFacts>div{display:grid;grid-template-columns:4.3em minmax(0,1fr);border:0;gap:10px;font-size:inherit;padding:0;align-items:baseline}
+.sessionFacts dt{color:var(--dim);font-size:inherit}
+.sessionFacts dd{overflow-wrap:anywhere;color:#304767}
+.sessionFacts .pair{grid-template-columns:4.3em minmax(2.5em,1fr) max-content minmax(2em,1fr)}
+.pastFilms summary{display:inline-flex;align-items:center;gap:5px;color:var(--blue);cursor:pointer}
+.pastFilms[open] summary{display:flex;margin-bottom:5px}
+.pastFilms[open] svg{transform:rotate(180deg)}
+.sessionFacts dd b{color:#243958}
+.sessionFacts strong{font-weight:600}
+.sessionFacts small{font-size:12px;color:var(--dim)}
+.sessionFacts .unfilled{color:var(--soft)}
+.sessionFacts .requestState dd,.sessionFacts .decisionState dd{display:flex;gap:3px 7px;align-items:center;flex-wrap:wrap}
+.sessionFacts .checkResult{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:600;line-height:1.55;border-radius:5px;background:#f2f5f9;padding:1px 6px}
+.sessionFacts .ok,.sessionFacts .fresh{color:#087762}
+.sessionFacts .pending{color:#3659c7}
+.sessionFacts .warn{color:#a5541c}
+.sessionFacts .checkResult.ok{background:#e6f8f1}
+.sessionFacts .checkResult.pending{background:#eff3ff}
+.sessionFacts .checkResult.warn{background:#fff2e2}
+.sessionFacts .decisionState strong{display:inline-flex;align-items:center;gap:6px}
+.sessionFacts .decisionState strong:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.sessionFacts .decisionState small{margin-left:auto;font-variant-numeric:tabular-nums}
+#compactTitle{display:none}
+.memTimeline{list-style:none;padding:0;margin:12px 0 0}
+.memTimeline li{display:grid;align-items:baseline;grid-template-columns:24px auto minmax(0,1fr);gap:9px;color:#526483;font-size:12.5px;line-height:1.6}
+.memTimeline li+li{margin-top:9px}
+.memTimeline li>span:first-child{background:#f1f4fa;text-align:center;font:12px/1.7 var(--mono);border-radius:5px}
+.memTimeline li b{color:#384b68;font-weight:550}
+.memTimeline li:last-child>span:first-child{color:var(--mint);background:#dcf6ef}
+.memTimeline li:last-child>b{color:var(--mint)}
+#modalBody .memTimeline{margin-block:16px}
+#modalBody .memTimeline li{font-size:13.5px;overflow-wrap:anywhere}
+
+@media(min-height:880px) and (min-width:1250px){
+  .inspectorHead button{font-size:15px}
+  .memTimeline li,.sessionFacts{font-size:14px}
+  .memTimeline li+li{margin-top:12px}
+}
+@media(max-height:830px){
+  .scene{max-height:86px;margin-block:12px 6px}
+  .meta{min-height:32px}
+  .sampleLink{padding-block:7px;margin-bottom:6px}
+  .profile{padding-block:8px}
+  .bottom p{margin-bottom:8px;line-height:1.5}
+  .memTimeline{margin-top:9px}
+  .memTimeline li+li{margin-top:7px}
+  .sessionFacts{gap:5px;margin-top:9px;font-size:12.5px}
+}
+@media(max-height:750px){
+  .sessionFacts{gap:4px;margin-top:7px}
+}
+@media(max-width:999px){
+  #compactTitle{display:flex}
+  .inspectorHead button{display:none}
+}
+@media(min-width:550px) and (max-width:699px){
+  .sessionFacts{gap:8px;font-size:13.5px;margin-top:11px}
+  .sessionFacts .pair{grid-template-columns:4.3em 90px max-content 1fr}
+  .sessionFacts .requestState dd{gap:10px}
+}
+@media(max-width:850px){
+  #status{display:none}
+}
+@media(max-width:500px){
+  #compact button svg{display:none}
+  .tools button span{display:none}
+  .tools button{padding-inline:5px}
+}
+@media(max-width:365px){
+  #moment{display:none}
+  .top .frame{gap:4px}
+  .head{gap:6px}
+  .inspectorHead{gap:20px}
+  .memTimeline li{gap:6px}
+}
+
+#inspector:has(.sessionMemory){overflow-anchor:none}

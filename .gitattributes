@@ -1,0 +1,11 @@
+# Preserve the documented byte digests on all platforms.
+/dataset/*.jsonl -text
+/dataset/index.csv -text
+/dataset/browse.html -text
+*.png binary
+*.gz binary
+*.cmd text eol=crlf
+*.py text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
